@@ -94,7 +94,7 @@
       transform: translate(50%, 50%);
       width: 34rem;
       height: 34rem;
-      border: 1px solid rgba(190, 224, 255, 0.15);
+      border: 1px solid transparent;
       border-radius: 50%;
       box-shadow:
         0 0 0 3rem rgba(190, 224, 255, 0.035),
@@ -113,7 +113,7 @@
       transform: translate(50%, 50%);
       width: 2.5rem;
       height: 2.5rem;
-      border: 1px solid rgba(190, 224, 255, 0.18);
+      border: 1px solid transparent;
       border-radius: 50%;
       box-shadow:
         0 0 0 1.8rem rgba(190, 224, 255, 0.10),
@@ -130,7 +130,7 @@
       width: 90rem;
       height: 90rem;
       box-sizing: border-box;
-      border: 1px solid rgba(190, 224, 255, 0.18);
+      border: 1px solid transparent;
       border-radius: 50%;
       box-shadow:
         0 0 0 1.8rem rgba(190, 224, 255, 0.10),
@@ -147,30 +147,41 @@
       overflow: hidden;
       pointer-events: none;
     }
+    .onda-faixa {
+      --largura-metade: calc(var(--largura-faixa) / 2);
+      --deslocamento-onda: calc(var(--largura-faixa) / 4);
+    }
     .onda-hit,
     .onda-brilho {
       cx: calc(100% - var(--centro-ondas-x));
       cy: calc(100% - var(--centro-ondas-y));
-      r: var(--raio-hit);
+      r: var(--raio-onda);
       fill: none;
+    }
+    .onda-alvo {
+      --raio-onda: calc(var(--raio-faixa) + var(--deslocamento-onda));
+    }
+    .onda-interna {
+      --raio-onda: calc(var(--raio-faixa) - var(--deslocamento-onda));
     }
     .onda-hit {
       stroke: #000;
       stroke-opacity: 0;
-      stroke-width: var(--largura-hit, 1.4rem);
+      stroke-width: var(--largura-metade);
       pointer-events: stroke;
+    }
+    .onda-interna .onda-hit {
+      stroke: rgba(190, 224, 255, 0.025);
+      stroke-opacity: 1;
     }
     .onda-brilho {
       stroke: transparent;
       stroke-width: 1px;
-      transform-box: fill-box;
-      transform-origin: center;
       pointer-events: none;
       transition:
         stroke 220ms ease,
         stroke-width 220ms ease,
-        filter 220ms ease,
-        transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        filter 220ms ease;
     }
     .onda-alvo:hover .onda-brilho,
     .onda-alvo.onda-tocada .onda-brilho,
@@ -179,14 +190,17 @@
       stroke-width: 2.5px;
       stroke-dasharray: 7 12;
       filter: drop-shadow(0 0 7px rgba(157, 211, 255, 0.72));
-      transform: scale(1.018);
-      animation: onda-viva 1.4s linear infinite;
+      animation: onda-tracejar 240ms ease-out, onda-viva 1.4s linear 240ms infinite;
     }
-    .onda-link:focus-visible {
+    header .onda-link:focus-visible {
       outline: none;
     }
     .onda-link .onda-hit {
       cursor: pointer;
+    }
+    @keyframes onda-tracejar {
+      from { stroke-dasharray: 7px 0px; }
+      to { stroke-dasharray: 7px 12px; }
     }
     @keyframes onda-viva {
       to {
@@ -787,7 +801,6 @@
       .onda-alvo:hover .onda-brilho,
       .onda-alvo.onda-tocada .onda-brilho,
       .onda-link:focus-visible .onda-brilho {
-        transform: none;
         animation: none;
       }
     }
@@ -1147,12 +1160,6 @@
         stroke-width: 1.4px;
       }
 
-      .agua-superficie::before,
-      .agua-superficie::after,
-      .onda-distante {
-        border-color: transparent;
-      }
-
       header h1 {
         font-size: clamp(2rem, 10vw, 2.6rem);
       }
@@ -1407,50 +1414,117 @@
           <rect width="100%" height="100%"></rect>
         </clipPath>
       </defs>
-      <a class="onda-alvo onda-link" data-anel="1" style="--raio-hit: 0.625rem; --largura-hit: 1.25rem" href="https://github.com/rebojar/rebojar.github.io" aria-label="Abrir o repositório desta página no GitHub">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="2" style="--raio-hit: 2.15rem; --largura-hit: 1.8rem" href="https://linktr.ee/rebojar" aria-label="Abrir o Linktree de Rebojar">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="3" style="--raio-hit: 4.4rem; --largura-hit: 2.7rem" href="https://garatujas.tumblr.com/" aria-label="Abrir Garatujas no Tumblr">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="4" style="--raio-hit: 11.375rem; --largura-hit: 11.25rem" href="https://rebojar.github.io/demonstracao-labvisual/" aria-label="Abrir a demonstração do LabVisual">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="5" style="--raio-hit: 18.5rem; --largura-hit: 3rem" href="widget-caderno/" aria-label="Abrir o widget do Caderno de Bordo">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="6" style="--raio-hit: 22rem; --largura-hit: 4rem" href="https://rebojar.github.io/audicanvas/" aria-label="Abrir a demonstração do AudiCanvas">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="7" style="--raio-hit: 27.5rem; --largura-hit: 7rem" href="https://rebojar.github.io/galeria/" aria-label="Abrir a Galeria de imagens autorais do Rebojar">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="8" style="--raio-hit: 38rem; --largura-hit: 14rem" href="https://rebojar.github.io/widget-bau/" aria-label="Abrir o Baú de Memórias">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="9" style="--raio-hit: 45.9rem; --largura-hit: 1.8rem" href="https://rebojar.github.io/widget-estante/" aria-label="Abrir a Estante Rebojar">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="10" style="--raio-hit: 48.15rem; --largura-hit: 2.7rem" href="widget-porta/" aria-label="Abrir a Porta Rebojar">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
-      <a class="onda-alvo onda-link" data-anel="11" style="--raio-hit: 52.75rem; --largura-hit: 6.5rem" href="widget-caderno/" aria-label="Abrir o widget do Caderno de Bordo">
-        <circle class="onda-hit"></circle>
-        <circle class="onda-brilho"></circle>
-      </a>
+      <!-- Cada faixa reúne o arco externo original e um arco interno independente. -->
+      <g class="onda-faixa" style="--raio-faixa: 0.625rem; --largura-faixa: 1.25rem">
+        <a class="onda-alvo onda-interna onda-link" data-vaga="1" href="https://github.com/rebojar/Rebojar" aria-label="Abrir o README do Rebojar no GitHub">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+        <a class="onda-alvo onda-link" data-anel="1" href="/" aria-label="Abrir o site do Rebojar">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 2.15rem; --largura-faixa: 1.8rem">
+        <a class="onda-alvo onda-interna onda-link" data-vaga="2" href="https://linktr.ee/rebojar" aria-label="Abrir o Linktree de Rebojar">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+        <a class="onda-alvo onda-link" data-anel="2" href="https://garatujas.tumblr.com/" aria-label="Abrir Garatujas no Tumblr">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 4.4rem; --largura-faixa: 2.7rem">
+        <g class="onda-alvo onda-interna" data-vaga="3" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <g class="onda-alvo" data-anel="3" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 11.375rem; --largura-faixa: 11.25rem">
+        <g class="onda-alvo onda-interna" data-vaga="4" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <a class="onda-alvo onda-link" data-anel="4" href="https://rebojar.github.io/demonstracao-labvisual/" aria-label="Abrir a demonstração do LabVisual">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 18.5rem; --largura-faixa: 3rem">
+        <a class="onda-alvo onda-interna onda-link" data-vaga="5" href="widget-estojo/" aria-label="Abrir o Estojo de ferramentas">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+        <a class="onda-alvo onda-link" data-anel="5" href="widget-caderno/" aria-label="Abrir o widget do Caderno de Bordo">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 22rem; --largura-faixa: 4rem">
+        <a class="onda-alvo onda-interna onda-link" data-vaga="6" href="widget-placa/" aria-label="Abrir a Placa de Apoios">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+        <a class="onda-alvo onda-link" data-anel="6" href="https://rebojar.github.io/audicanvas/" aria-label="Abrir a demonstração do AudiCanvas">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 27.5rem; --largura-faixa: 7rem">
+        <g class="onda-alvo onda-interna" data-vaga="7" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <a class="onda-alvo onda-link" data-anel="7" href="https://rebojar.github.io/galeria/" aria-label="Abrir a Galeria de imagens autorais do Rebojar">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 38rem; --largura-faixa: 14rem">
+        <g class="onda-alvo onda-interna" data-vaga="8" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <a class="onda-alvo onda-link" data-anel="8" href="https://rebojar.github.io/widget-bau/" aria-label="Abrir o Baú de Memórias">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 45.9rem; --largura-faixa: 1.8rem">
+        <g class="onda-alvo onda-interna" data-vaga="9" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <a class="onda-alvo onda-link" data-anel="9" href="https://rebojar.github.io/widget-estante/" aria-label="Abrir a Estante Rebojar">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 48.15rem; --largura-faixa: 2.7rem">
+        <g class="onda-alvo onda-interna" data-vaga="10" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <a class="onda-alvo onda-link" data-anel="10" href="widget-porta/" aria-label="Abrir a Porta Rebojar">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
+      <g class="onda-faixa" style="--raio-faixa: 52.75rem; --largura-faixa: 6.5rem">
+        <g class="onda-alvo onda-interna" data-vaga="11" aria-hidden="true">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </g>
+        <a class="onda-alvo onda-link" data-anel="11" href="widget-caderno/" aria-label="Abrir o widget do Caderno de Bordo">
+          <circle class="onda-hit"></circle>
+          <circle class="onda-brilho"></circle>
+        </a>
+      </g>
     </svg>
     <h1><a class="home-link" href="/" aria-label="Voltar à página inicial do Rebojar">Rebojar</a></h1>
     <p>Vibração orgânica. Arte, natureza e tato digital.</p>
@@ -1640,8 +1714,17 @@
 
       const encontrarArcoNoPonto = (x, y) => {
         const area = document.elementsFromPoint(x, y).find(elemento => elemento.classList?.contains('onda-hit'));
-        return area?.closest('.onda-alvo[data-anel]');
+        return area?.closest('.onda-alvo');
       };
+
+      const tocarNotaDoArco = arco => {
+        const numero = Number(arco.dataset.anel ?? arco.dataset.vaga);
+        window.RebojarSom?.arcoAquatico(numero - 1);
+      };
+
+      cabecalho.querySelectorAll('.onda-interna .onda-hit').forEach(area => {
+        area.addEventListener('pointerenter', () => tocarNotaDoArco(area.closest('.onda-interna')));
+      });
 
       const iluminarArcoDoToque = (toque) => {
         const arco = encontrarArcoNoPonto(toque.clientX, toque.clientY);
@@ -1650,8 +1733,7 @@
         arcoSobDedo = arco;
         if (!arco) return;
         arco.classList.add('onda-tocada');
-        const indice = Math.max(0, Number(arco.dataset.anel || 1) - 1);
-        window.RebojarSom?.arcoAquatico(indice);
+        tocarNotaDoArco(arco);
       };
 
       const iniciarDeslizamentoNosArcos = event => {
